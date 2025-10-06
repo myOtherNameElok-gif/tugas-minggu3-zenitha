@@ -1,0 +1,59 @@
+[
+  {
+    "id": "TC-LOGIN-001",
+    "module": "authentications",
+    "description": "Verifikasi login berhasil dengan kredensial yang valid",
+    "pre-condition": "Apliksi sudah ter-instal dan sudah berada di screen login",
+    "test-steps": [
+      "Buka aplikasi",
+      "Masukkan username pada field username",
+      "Masukkan password pada field password",
+      "Tekan tombol LOGIN"
+    ],
+    "test-data": {
+        "username": "standard_user",
+        "password" : "secret_sauce"
+    },
+    "expected": "Pengguna berhasil login dan diarahkan ke screen Katalog",
+    "priority": "high",
+    "isPositive": true
+  },
+
+    {
+    "id": "TC-LOGIN-002",
+    "module": "authentications",
+    "description": "Verifikasi error message",
+    "pre-condition": "Apliksi sudah ter-instal dan sudah berada di screen login",
+    "test-steps": [
+      "Buka aplikasi",
+      "Masukkan username pada field username",
+      "Masukkan password pada field password",
+      "Tekan tombol LOGIN"
+    ],
+    "test-data": {
+        "username": "locked_out_user",
+        "password" : "secret_sauce"
+    },
+    "expected": "Muncul pesan error: Sorry, this user has been locked out",
+    "priority": "high",
+    "isPositive": false
+  }
+  {
+    "id": "TC-CATALOG-001",
+    "module": "catalogs",
+    "description": "Verifikasi fungsionalitas tambah produk dari screen katalog",
+    "pre-condition": "Pengguna sudah berhasil login dan sudah berada di halaman katalog",
+    "test-steps": [
+      "Buka aplikasi dan login sebagai standard_user",
+      "Di screen katalog, temukan produk bernama Sauce Labs Backpack",
+      "Tekan tombol ADD TO CART pada produk tersebut"
+    ],
+    "test-data": {
+      "username": "locked_out_user",
+      "password": "secret_sauce"
+    },
+    "expected": "Tombol berubah menjadi REMOVE dan icon keranjang di pojok kanan atas menampikan angka 1",
+    "priority": "high",
+    "isPositive": true 
+  }
+]
